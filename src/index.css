@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bebas Neue", sans-serif;
+  --font-body: "Rajdhani", sans-serif;
+
+  --color-pastel-cream: #faf9f6;
+  --color-pastel-surface: #f0f7f5;
+  --color-pastel-mint: #a8e6cf;
+  --color-pastel-teal: #7ecfc0;
+  --color-pastel-sage: #b5d4c8;
+  --color-pastel-peach: #f4c4b0;
+  --color-pastel-coral: #f0b8a8;
+  --color-pastel-sky: #b8dce8;
+  --color-pastel-text: #2d3a3a;
+  --color-pastel-text-muted: #5c6e6e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--color-pastel-cream);
+  color: var(--color-pastel-text);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(126, 207, 192, 0.35);
+  color: var(--color-pastel-text);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-pastel-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-pastel-teal), var(--color-pastel-sage));
+  border-radius: 4px;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.8;
+    filter: drop-shadow(0 0 16px rgba(126, 207, 192, 0.35));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 28px rgba(168, 230, 207, 0.5));
+  }
+}
+
+@keyframes energy-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.energy-border {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(126, 207, 192, 0.7),
+    rgba(244, 196, 176, 0.7),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: energy-flow 3s ease infinite;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(126, 207, 192, 0.25);
+  box-shadow:
+    0 4px 24px rgba(126, 207, 192, 0.08),
+    0 1px 3px rgba(45, 58, 58, 0.04);
+}
+
+.hero-gradient {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(168, 230, 207, 0.45) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 60%, rgba(184, 220, 232, 0.35) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 30% at 20% 80%, rgba(244, 196, 176, 0.25) 0%, transparent 50%),
+    linear-gradient(180deg, #faf9f6 0%, #f0f7f5 50%, #faf9f6 100%);
+}
+
+.pastel-grid {
+  background-image:
+    linear-gradient(rgba(126, 207, 192, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(126, 207, 192, 0.08) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.text-glow {
+  text-shadow:
+    0 0 30px rgba(168, 230, 207, 0.3),
+    0 2px 4px rgba(45, 58, 58, 0.05);
+}
